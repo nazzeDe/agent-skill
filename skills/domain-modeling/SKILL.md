@@ -164,11 +164,3 @@ type Validated<T> = T & { readonly __state: 'Validated' };
 
 type ValidateWorkflow<T> = (input: Unvalidated<T>) => Result<Validated<T>, ValidationError[]>;
 ```
-
-## 何时使用此 Skill
-
-- 用户描述业务规则或领域概念时
-- 设计新特性的数据模型时（配合 `skeleton` 阶段）
-- 发现代码中类型约束不足以防止非法状态时
-- 需要区分混淆或过载的术语时
-- 代码审查中发现类型定义无法表达业务不变量时
