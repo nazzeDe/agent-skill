@@ -21,7 +21,7 @@ description: 在 dsh（DeepSeek Harness）与 pi 上给子代理指定模型：�
 选区看任务形状，不看角色名：
 
 * **判断本身是任务**（范围模糊、口味、架构权衡）：Anthropic 或 OpenAI 高 thinking。
-* **任务已被界定**（输入输出与验收清楚）：能用最便宜的就不用贵的——只读检索与机械改动 `deepseek-flash` 或 Kimi，需要推理再上 OpenAI / Anthropic。
+* **任务已被界定**（输入输出与验收清楚）：能用最便宜的就不用贵的——只读检索与机械改动 `deepseek-flash`，需要推理再上 OpenAI / Anthropic。
 * **审查**：与写代码的家族错开，专门读它的盲区。
 
 ## pi
