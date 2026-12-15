@@ -1,6 +1,6 @@
 ---
 name: cli-first
-description: 动手写脚本前先找现成命令——一次性任务用 CLI 和管道。当要对文件做批量替换/改名/统计、处理 JSON/CSV/YAML/HTML、下载或调 API、转图片音视频 PDF、并行跑命令、查 git 历史和磁盘占用时使用；用户说「别写脚本」「one-liner」时也使用。
+description: 动手写脚本前先找现成命令是否可以满足需求
 ---
 
 # CLI first

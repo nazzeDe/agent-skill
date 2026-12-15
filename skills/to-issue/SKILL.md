@@ -21,20 +21,25 @@ description: 快速记录独立问题（bug/enhancement/refactor/tech-debt），
 2. **提取核心信息**：问题位置、触发条件、预期 vs 实际行为（缺失信息可让用户补充）
 3. **生成 issue**：读取对应模板，填充后写入
 4. **写入方式**（默认优先）：
-   - 本地草稿：`.scratch/issues/<type>-<kebab-case-slug>.md`
+   - 本地草稿：`.scratch/issues/<序号>-<type>-<kebab-case-slug>.md`
    - 远端：`gh issue create --template <type>`（需配置）
+5. **取序号**：
+   - `ls .scratch/issues/ | grep -oE '^[0-9]{3}' | sort -n | tail -1` 取当前最大序号 +1，无则 `001`
+   - 数字固定 3 位补零（`001`…`999`，超过则自然增长为 4 位）
+   - 删除 issue 后不复用已用过的序号，保证创建顺序唯一可追溯
 
 ## 命名规范
 ```
 .scratch/issues/
-  ├── bug-user-auth-race-condition.md
-  ├── enhance-add-batch-export.md
-  ├── refactor-extract-validation-logic.md
-  ├── debt-remove-deprecated-api-v1.md
-  └── docs-api-error-codes.md
+  ├── 001-bug-user-auth-race-condition.md
+  ├── 002-enhance-add-batch-export.md
+  ├── 003-refactor-extract-validation-logic.md
+  ├── 004-debt-remove-deprecated-api-v1.md
+  └── 005-docs-api-error-codes.md
 ```
 
-- **格式**：`<type>-<3-5 词 kebab-case-slug>.md`
+- **格式**：`<序号>-<type>-<3-5 词 kebab-case-slug>.md`
+- **序号**：3 位补零的数字前缀，表示 issue 创建顺序（`001` 最早），只增不减、不复用
 - **slug 原则**：简短、唯一、描述性
 - **标签**（GitHub 时使用）：
   - 类型：bug / enhancement / refactor / tech-debt / docs
