@@ -32,6 +32,7 @@ description: 动手写脚本前先找现成命令是否可以满足需求
 | 抽 PDF 文字 | pdftotext | `pdftotext -layout in.pdf -` |
 | 合并拆分 PDF | qpdf | `qpdf --split-pages in.pdf out.pdf` |
 | 文档互转 md/docx/html/epub | pandoc | `pandoc -f docx -t gfm in.docx -o out.md` |
+| 从文档抽结构化内容（PDF/网页/图片，Markdown+表格+公式） | mineru-open-api | `mineru-open-api flash-extract report.pdf` |
 | 图片/PDF 转文字 | tesseract | `tesseract f.png - -l chi_sim` |
 | 解压任意归档 | 7z | `7z x a.zip` |
 | 找大目录/大文件 | du+sort | `du -ah \| sort -rh \| head` |

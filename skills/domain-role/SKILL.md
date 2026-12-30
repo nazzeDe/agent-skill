@@ -1,6 +1,7 @@
 ---
 name: domain-role
 description: 与用户交流专业角色的身份与业务任务，结合现有项目和材料，产出独立的 {role}.md 角色文件，如 radar-expert.md。适用于梳理岗位工作逻辑、判断依据与业务约束。
+disable-model-invocation: true
 ---
 
 # Domain Role

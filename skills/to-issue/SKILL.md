@@ -1,6 +1,6 @@
 ---
 name: to-issue
-description: 快速记录独立问题（bug/enhancement/refactor/tech-debt），不打断当前工作流
+description: 快速记录独立问题（bug/enhancement/refactor/tech-debt）
 ---
 
 # To-Issue：快速问题记录

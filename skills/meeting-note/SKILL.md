@@ -1,6 +1,7 @@
 ---
 name: meeting-note
 description: 会议落地成 meeting{n}.md 一手记录：架构链路图、量化约束、领域模型、选型决策、风险、分工待办，图用 Obsidian 兼容 mermaid。用于用户给出会议材料（录音转写、白板照、讨论记录）并要求写会议纪要 / meeting01.md 时。
+disable-model-invocation: true
 ---
 
 # Meeting Note：会议 → 一手记录

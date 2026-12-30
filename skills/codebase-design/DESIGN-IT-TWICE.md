@@ -18,7 +18,7 @@
 
 ### 2. 启动 sub-agents
 
-并行启动 3+ 个 sub-agents。每个都必须为 deepened module 产出一个 **radically different** interface。
+并行启动 3+ 个 sub-agents，每个都使用全新的 context window。每个都必须为 deepened module 产出一个 **radically different** interface。
 
 给每个 sub-agent 单独的 technical brief（file paths、coupling details、来自 [DEEPENING.md](DEEPENING.md) 的 dependency category、seam 后面是什么）。这个 brief 独立于 Step 1 的用户-facing problem-space explanation。给每个 agent 不同的 design constraint：
 
@@ -27,7 +27,7 @@
 - Agent 3: "Optimise for the most common caller - make the default case trivial."
 - Agent 4（如适用）: "Design around ports & adapters for cross-seam dependencies."
 
-Brief 中同时包含 [SKILL.md](SKILL.md) vocabulary 和项目 `AGENTS.md` 中 `## Domain Glossary` 的 vocabulary，确保每个 sub-agent 的命名同时符合 architecture language 和项目 domain language。
+Brief 中同时包含 [SKILL.md](SKILL.md) vocabulary 和 `GLOSSARY.md` vocabulary，确保每个 sub-agent 的命名同时符合 architecture language 和项目 domain language。
 
 每个 sub-agent 输出：
 

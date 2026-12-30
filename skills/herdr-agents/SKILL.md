@@ -30,10 +30,12 @@ pane=$(~/.agents/skills/herdr-agents/spawn.sh <名字> [cwd] [-- <pi 参数>...]
 
 ## 3. 派任务与等待
 
+**子代理只干活**：任务文本开头必须带上『你是执行者，直接动手完成下面的任务，不再派发子代理。』——子代理不 spawn 子代理，所有工作在它自己的 pane 里做完。
+
 一条命令既派活又是完成判据：
 
 ```bash
-herdr agent prompt "$pane" '任务' --wait --until done --timeout 1800000
+herdr agent prompt "$pane" '{提示词}' --wait --until done --timeout 1800000
 ```
 
 rc=0 = 这一轮跑完，接第 4 步读文本。`agent_prompt_stalled` = 提交后 5s 内没看到 `working`：`herdr agent get` 已 done 就直接读，否则重发。超时才叫真超时。

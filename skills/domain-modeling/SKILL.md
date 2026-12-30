@@ -1,166 +1,74 @@
 ---
 name: domain-modeling
-description: 构建并维护项目的领域模型。适用于讨论代码库领域术语
+description: 构建并打磨项目的领域模型。适用于讨论 codebase 术语、编写或编辑 GLOSSARY.md，或记录或编辑 ADR。
 ---
 
-# 领域建模（Domain Modeling）
+# 领域建模
 
-在设计或对齐过程中主动构建并精化项目的领域模型：通过类型系统精确表达业务规则与约束，使非法状态在编译期不可表示（Make illegal states unrepresentable）。代码即文档——类型定义本身就是领域模型的权威来源。
+在设计过程中主动构建并打磨项目的 domain model。这是 *active* discipline：挑战术语、发明 edge-case scenarios，并在概念成形的当下写入 glossary 和 decisions。
 
-遵循《Domain Modeling Made Functional》的核心实践：
-- 用类型系统表达领域概念和业务规则
-- 通过类型约束消除非法状态
-- 让编译器验证业务不变量
-- 用函数签名描述工作流转换
+## 文件结构
 
-## 核心原则
+多数 repos 只有一个 context：
 
-### 类型即领域模型（Types as Domain Model）
-
-领域概念通过类型定义表达，而非通过文档描述。类型定义应放置在专门的领域层或模型文件中（如 `domain/`, `models/`, `types/`），与实现逻辑分离。
-
-**示例：** 用类型约束表达业务规则
-
-```typescript
-// 差：允许非法状态
-type Order = {
-  status: string;  // 可以是任何字符串
-  total: number;   // 可以是负数
-};
-
-// 好：用类型消除非法状态
-type OrderStatus = 
-  | { type: 'Draft' }
-  | { type: 'Placed', placedAt: Date }
-  | { type: 'Shipped', shippedAt: Date, trackingNumber: string }
-  | { type: 'Cancelled', reason: CancellationReason };
-
-type PositiveAmount = number & { readonly __brand: 'PositiveAmount' };
-
-type Order = {
-  id: OrderId;
-  status: OrderStatus;
-  total: PositiveAmount;
-};
+```text
+/
+|- GLOSSARY.md
+|- docs/
+|  `- adr/
+|     |- 0001-event-sourced-orders.md
+|     `- 0002-postgres-for-write-model.md
+`- src/
 ```
 
-### 用函数签名描述工作流（Workflows as Function Signatures）
+如果 root 有 `GLOSSARY-MAP.md`，说明 repo 有多个 contexts。map 指向每个 context 的位置：
 
-业务流程通过纯函数签名表达输入、输出和可能的错误，而非通过流程图或文档描述。
-
-```typescript
-// 函数签名即业务规则文档
-type PlaceOrder = (draft: DraftOrder) => Result<PlacedOrder, ValidationError[]>;
-type ShipOrder = (placed: PlacedOrder, address: ShippingAddress) => Result<ShippedOrder, ShippingError>;
-type CancelOrder = (order: PlacedOrder | ShippedOrder) => CancelledOrder;
+```text
+/
+|- GLOSSARY-MAP.md
+|- docs/
+|  `- adr/                          -> system-wide decisions
+`- src/
+   |- ordering/
+   |  |- GLOSSARY.md
+   |  `- docs/adr/                  -> context-specific decisions
+   `- billing/
+      |- GLOSSARY.md
+      `- docs/adr/
 ```
 
-### 使用领域特定类型（Domain-Specific Types）
+按需懒创建文件：只有在有内容要写时才创建。如果没有 `GLOSSARY.md`，当第一个 term 被解决时创建它。如果没有 `docs/adr/`，当第一个 ADR 需要出现时创建它。
 
-避免使用通用原始类型（string, number）表达领域概念，创建专门的类型别名或 branded types。
+## Session 期间
 
-```typescript
-// 差：类型不表达业务含义
-function sendEmail(to: string, subject: string): void;
+### 对照术语表质询
 
-// 好：类型携带业务语义
-type EmailAddress = string & { readonly __brand: 'EmailAddress' };
-type EmailSubject = string & { readonly __brand: 'EmailSubject' };
+当用户使用的术语与 `GLOSSARY.md` 中既有语言冲突时，立即指出。"Your glossary defines 'cancellation' as X, but you seem to mean Y - which is it?"
 
-function sendEmail(to: EmailAddress, subject: EmailSubject): void;
-```
+### 打磨模糊用语
 
-## 执行准则
+当用户使用模糊或过载术语时，提出一个精确的 canonical term。"You're saying 'account' - do you mean the Customer or the User? Those are different things."
 
-### 收敛模糊与过载术语（Refine Ambiguous Terms）
+### 讨论具体场景
 
-当用户使用含义模糊或过载的词汇时，立即通过类型定义区分概念边界。
+讨论 domain relationships 时，用具体场景做压力测试。发明能探测 edge cases 的场景，迫使用户精确定义概念之间的 boundaries。
 
-**示例：** 用户混用"账户"
-- 识别混淆：用户用"账户"同时指代 Customer（业务实体）和 User（认证实体）
-- 提出类型定义：
-  ```typescript
-  type CustomerId = string & { readonly __brand: 'CustomerId' };
-  type UserId = string & { readonly __brand: 'UserId' };
-  
-  type Customer = {
-    id: CustomerId;
-    name: string;
-    // ...
-  };
-  
-  type User = {
-    id: UserId;
-    email: EmailAddress;
-    customerId: CustomerId;  // 关联关系明确
-  };
-  ```
+### 与代码交叉对照
 
-### 边界场景验证（Edge-Case Scenario Testing）
+当用户描述某事如何工作时，检查代码是否同意。如果发现矛盾，要指出："Your code cancels entire Orders, but you just said partial cancellation is possible - which is right?"
 
-通过构造边界场景检验类型定义是否完备，确保类型约束能覆盖所有合法状态转换并排除非法转换。
+### 就地更新 GLOSSARY.md
 
-**示例检验清单：**
-- 能否从类型定义推断出所有合法的状态转换路径？
-- 是否存在业务上非法但类型系统允许的状态？
-- 必需字段是否真的总是存在？可选字段何时为空？
-- 数值边界（负数、零、上限）是否通过类型约束？
+当一个 term 被解决时，立刻更新 `GLOSSARY.md`。不要批量攒到最后；随着概念出现就捕获。使用 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) 中的格式。
 
-### 与代码现状交叉核对（Cross-Check with Codebase）
+`GLOSSARY.md` 必须完全不包含 implementation details。不要把 `GLOSSARY.md` 当 spec、scratch pad 或 implementation decisions 的仓库。它只是一份 glossary。
 
-当用户描述业务规则时，核对现有类型定义（必要时派发只读 `scout` 子代理查询）。若描述与代码现状矛盾，明确指出差异并提出类型精化方案。
+### 谨慎提议 ADR
 
-### 即时精化类型定义（Refine Types Immediately）
+只有以下三项都成立时，才提出创建 ADR：
 
-当一个领域概念确定后，立即设计或精化其类型定义：
-1. **定位类型放置位置**：查找或创建领域模型文件（如 `src/domain/`, `src/models/`, `src/types/`）
-2. **设计类型层次**：使用 union types、branded types、readonly 等约束表达业务规则
-3. **定义构造函数和验证函数**：确保类型实例创建时满足不变量
-4. **更新相关工作流签名**：让函数签名反映业务流程
+1. **Hard to reverse** - 之后改变主意的成本有意义
+2. **Surprising without context** - 未来读者会疑惑 "why did they do it this way?"
+3. **The result of a real trade-off** - 确实存在替代方案，而你基于具体理由选择了其中一个
 
-**禁止维护冗余文档：** 不在 `AGENTS.md` 或单独的 glossary 文件中重复描述类型定义已经表达的内容。类型定义本身就是领域模型的唯一权威来源。
-
-## 类型设计模式
-
-### 用 Union Types 表达互斥状态
-
-```typescript
-// 订单状态是互斥的，不能同时处于多个状态
-type OrderStatus = 
-  | { type: 'Draft' }
-  | { type: 'Placed', placedAt: Date }
-  | { type: 'Shipped', shippedAt: Date };
-```
-
-### 用 Branded Types 区分相同底层类型的领域概念
-
-```typescript
-type CustomerId = string & { readonly __brand: 'CustomerId' };
-type OrderId = string & { readonly __brand: 'OrderId' };
-
-// 编译期防止混淆
-function getOrder(id: OrderId): Order;  // 不能传入 CustomerId
-```
-
-### 用 Smart Constructors 封装验证逻辑
-
-```typescript
-type EmailAddress = string & { readonly __brand: 'EmailAddress' };
-
-function createEmailAddress(raw: string): Result<EmailAddress, string> {
-  if (!raw.includes('@')) {
-    return Err('Invalid email format');
-  }
-  return Ok(raw as EmailAddress);
-}
-```
-
-### 用泛型表达通用工作流模式
-
-```typescript
-// 表达"未验证 -> 已验证"的通用模式
-type Unvalidated<T> = T & { readonly __state: 'Unvalidated' };
-type Validated<T> = T & { readonly __state: 'Validated' };
-
-type ValidateWorkflow<T> = (input: Unvalidated<T>) => Result<Validated<T>, ValidationError[]>;
-```
+缺少任一项就跳过 ADR。使用 [ADR-FORMAT.md](./ADR-FORMAT.md) 中的格式。

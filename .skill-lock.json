@@ -31,16 +31,6 @@
       "installedAt": "2026-10-31T08:15:10.891Z",
       "updatedAt": "2026-11-03T02:44:03.790Z"
     },
-    "handoff": {
-      "source": "vinvcn/mattpocock-skills-zh-CN",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
-      "skillPath": "skills/productivity/handoff/SKILL.md",
-      "skillFolderHash": "5be7fc8bfcca20b1aab65727d689e91a6fd77410",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-10-31T08:15:10.892Z",
-      "updatedAt": "2026-11-03T02:44:03.790Z"
-    },
     "retro": {
       "source": "vinvcn/mattpocock-skills-zh-CN",
       "sourceType": "github",
@@ -50,16 +40,6 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-10-31T08:15:10.892Z",
       "updatedAt": "2026-10-31T08:15:10.892Z"
-    },
-    "teach": {
-      "source": "vinvcn/mattpocock-skills-zh-CN",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
-      "skillPath": "skills/productivity/teach/SKILL.md",
-      "skillFolderHash": "120adf50dd93b0fa635282302b8a0f7e7833a1aa",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-10-31T08:15:10.892Z",
-      "updatedAt": "2026-11-03T02:44:03.791Z"
     },
     "find-skills": {
       "source": "vercel-labs/skills",
@@ -206,26 +186,6 @@
       "sourceUrl": "https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
       "skillPath": "skills/productivity/to-questionnaire/SKILL.md",
       "skillFolderHash": "0b772405a2ec35c5ea061ccc6d88b4c1ae1f5c4f",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T02:44:03.792Z",
-      "updatedAt": "2026-11-03T02:44:03.792Z"
-    },
-    "to-spec": {
-      "source": "vinvcn/mattpocock-skills-zh-CN",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
-      "skillPath": "skills/engineering/to-spec/SKILL.md",
-      "skillFolderHash": "e71b6a573ee5e4c35d2838a46d89e1cdc202bc49",
-      "pluginName": "mattpocock-skills",
-      "installedAt": "2026-11-03T02:44:03.792Z",
-      "updatedAt": "2026-11-03T02:44:03.792Z"
-    },
-    "to-tickets": {
-      "source": "vinvcn/mattpocock-skills-zh-CN",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/vinvcn/mattpocock-skills-zh-CN.git",
-      "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "skillFolderHash": "bc501fbcd00c51c77dcfe527ca45351c6be25236",
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-03T02:44:03.792Z",
       "updatedAt": "2026-11-03T02:44:03.792Z"

@@ -1,6 +1,7 @@
 ---
 name: diagnosing-bugs
 description: 面向棘手缺陷和性能回退的诊断循环。适用于用户说 “diagnose” / “debug this”，或报告某些东西 broken、throwing、failing、slow 时。
+disable-model-invocation: true
 ---
 
 # 诊断缺陷
